@@ -36,7 +36,6 @@ class Solution:
 
         for i in range(n - 1):
             res.append([path[i] , path[i + 1]])
-        
         return res
 
 
