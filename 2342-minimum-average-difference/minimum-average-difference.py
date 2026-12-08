@@ -27,6 +27,9 @@ class Solution:
             if val < res:
                 res = val
                 ans = i 
+                # optimized code
+                if res == 0:
+                    break 
         return ans 
             
 
