@@ -1,33 +1,29 @@
 class Solution:
-    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:
-        if len(hand) % groupSize:
-            return False
+    def isNStraightHand(self, hand: list[int], groupSize: int) -> bool:
+        if len(hand) % groupSize != 0:
+            return False 
 
-        # count = Counter(hand)
-
-        count = {}
+        hashMap = {}
 
         for n in hand:
-            count[n] = 1 + count.get(n , 0)
-
-        minheap = list(count.keys())
+            hashMap[n] = 1 + hashMap.get(n , 0)
+        
+        minheap = list(hashMap.keys())
         heapq.heapify(minheap)
-
 
         while minheap:
             val = minheap[0]
 
-            for i in range(val , val + groupSize ):
-                if i not in count:
-                    return False
+            for num in range(val , val + groupSize):
+                if num not in hashMap:
+                    return False 
                 
-                count[i] -= 1
-                
-                if count[i] == 0:
-                    if i != minheap[0]:
+                hashMap[num] -= 1
+
+                if hashMap[num] == 0:
+                    if num != minheap[0]:
                         return False
                     heapq.heappop(minheap)
+        return True
 
-        return True 
-        
-
+                
