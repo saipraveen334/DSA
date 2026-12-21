@@ -9,7 +9,6 @@ class Solution:
         directions = [[0 , 1] , [1 , 0] , [-1 , 0] , [0 , -1]]
 
         def dfs(r , c):
-
             # out of bounds 
             if r < 0 or c < 0 or r >= rows or c >= cols or grid[r][c] == 0 or ( r, c) in visit:
                 return 
