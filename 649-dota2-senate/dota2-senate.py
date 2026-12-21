@@ -7,18 +7,18 @@ class Solution:
 
         for i , ch in enumerate(senate):
             if ch == "R":
-                D.append(i)
-            else:
                 R.append(i)
+            else:
+                D.append(i)
         
         while D and R:
             rTurn = R.popleft()
             dTurn = D.popleft()
 
             if rTurn < dTurn:
-                R.append(rTurn + n)
+                R.append(dTurn + n)
             else:
-                D.append(dTurn + n)
+                D.append(rTurn + n)
         
-        return "Radiant" if D else "Dire"
+        return "Radiant" if R else "Dire"
         
