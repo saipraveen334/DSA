@@ -2,6 +2,7 @@ class Solution:
     def predictTheWinner(self, nums: list[int]) -> bool:
         total = sum(nums)
 
+        @cache 
         def dfs(i, j, score, player1):
             if i > j:
                 return score
