@@ -5,7 +5,6 @@
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
-
         # reverse the linked list
         def reversed(head):
             prev = None 
@@ -41,7 +40,7 @@ class Solution:
             l2 = l2.next if l2 else None
 
             cur = cur.next 
-            
+
         return reversed(dummy.next)
             
 
