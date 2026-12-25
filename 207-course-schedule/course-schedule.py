@@ -1,27 +1,29 @@
 class Solution:
-    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
-        # you can take one or more courses by completing 1 course
-        # if cycle is detected then return false 
-        preMap = {i : [] for i in range(numCourses)}
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        # topological sort
+        n = numCourses
+        indegree = [0] * n 
+        adj = defaultdict(list)
 
-        for course , pre in prerequisites:
-            preMap[course].append(pre)
+        for src ,  dst in prerequisites:
+            adj[src].append(dst) 
+            indegree[dst] += 1
+        
+        q = deque()
+        finish = 0
 
-        visiting = set()
+        for i in range(n):
+            if indegree[i] == 0:
+                q.append(i)
+           
+        while q:
+            node = q.popleft()
+            finish += 1
 
-        def dfs(crs):
-            if crs in visiting:
-                return False
-            
-            visiting.add(crs)
-            for pre in preMap[crs]:
-                if not dfs(pre):
-                    return False
-            visiting.remove(crs)
-            preMap[crs] = []
-            return True
+            for nei in adj[node]:
+                indegree[nei] -= 1
 
-        for course in range(numCourses):
-            if not dfs(course):
-                return False 
-        return True         
+                if indegree[nei] == 0:
+                    q.append(nei)
+
+        return n == finish
