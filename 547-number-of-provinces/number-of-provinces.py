@@ -19,10 +19,6 @@ class Solution:
 
         return res
 
-
-
-
-
         n = len(isConnected)
         adj = defaultdict(list)
 
