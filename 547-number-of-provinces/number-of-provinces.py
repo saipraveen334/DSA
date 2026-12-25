@@ -17,16 +17,14 @@ class Solution:
             for nei in adj[node]:
                 if nei in visit:
                     continue 
-                
                 dfs(nei)
 
         res = 0
-        
         for node in range(n):
             if node not in visit:
                 dfs(node)
                 res += 1
-        
+                
         return res
         
 
