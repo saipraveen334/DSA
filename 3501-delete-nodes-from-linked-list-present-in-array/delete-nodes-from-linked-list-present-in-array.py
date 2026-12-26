@@ -20,10 +20,10 @@ class Solution:
             
             cur = cur.next 
             prev = prev.next 
-            
+
         return dummy.next 
 
-        # delete function # tle fck 
+        # delete function # tle  
         def deleteNode(n , head):
             dummy = ListNode()
             dummy.next = head 
