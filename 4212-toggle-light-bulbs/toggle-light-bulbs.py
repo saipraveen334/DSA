@@ -10,8 +10,8 @@ class Solution:
                 del hashMap[b]
         
         res = []
-        for key ,values in hashMap.items():
+        for key in hashMap.keys():
             res.append(key)
-            
+
         return sorted(res)
         
