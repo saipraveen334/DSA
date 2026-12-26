@@ -9,9 +9,7 @@ class Solution:
                 hashMap[b] = 0 
                 del hashMap[b]
         
-        res = []
-        for key in hashMap.keys():
-            res.append(key)
+        return sorted(hashMap.keys())
+        
 
-        return sorted(res)
         
