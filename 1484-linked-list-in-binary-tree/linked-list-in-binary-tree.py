@@ -39,10 +39,6 @@ class Solution:
                         q.append(node.right)
             return False 
         return bfs(root)
-    
-
-
-
 
         if not head:
             return True
