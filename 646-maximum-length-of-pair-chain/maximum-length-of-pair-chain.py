@@ -8,6 +8,5 @@ class Solution:
             if pairs[i][0] > end:
                 res += 1
                 end = pairs[i][1]
-
         return res
         
