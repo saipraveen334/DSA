@@ -1,8 +1,6 @@
 class Solution:
     def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:
-
         # best soltion reverse bfs leaves removal method 
-
         # edge case 
         if n == 1:
             return [0]
